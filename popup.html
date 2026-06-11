@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --bg: #0f1117; --panel: #161924; --line: #232838;
+    --text: #e6e9f0; --muted: #8b93a7; --accent: #a78bfa; --accent2:#5eead4;
+  }
+  * { box-sizing: border-box; }
+  body { width: 400px; margin: 0; background: var(--bg); color: var(--text);
+    font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1px solid var(--line); }
+  header .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+  header h1 { font-size:13px; font-weight:650; margin:0; }
+  header .tag { margin-left:auto; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+  .pad { padding: 12px 14px; }
+  .row { display:flex; gap:8px; }
+  button { border:0; border-radius:9px; cursor:pointer; font-weight:700; font-size:13px;
+    transition: filter .15s ease, transform .05s ease; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity:.5; cursor:default; }
+  .primary { background:var(--accent2); color:#04201b; padding:10px; flex:1; }
+  .ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); padding:10px 12px; }
+  .primary:hover,.ghost:hover { filter:brightness(1.1); }
+  pre#brief { white-space:pre-wrap; word-break:break-word; background:var(--panel);
+    border:1px solid var(--line); border-radius:9px; padding:11px; margin:0 14px;
+    max-height:240px; overflow-y:auto; font: 11.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace; color:var(--text); }
+  .muted { color:var(--muted); }
+  details { margin:12px 14px 0; border:1px solid var(--line); border-radius:9px; background:var(--panel); }
+  summary { cursor:pointer; padding:10px 12px; font-weight:650; font-size:12px; list-style:none; display:flex; align-items:center; gap:8px; }
+  summary::-webkit-details-marker { display:none; }
+  summary .badge { margin-left:auto; font-size:9px; padding:2px 7px; border-radius:999px; background:rgba(167,139,250,.15); color:var(--accent); text-transform:uppercase; letter-spacing:.5px; }
+  .ai-body { padding: 0 12px 12px; }
+  input[type=password], textarea {
+    width:100%; background:#0c0e14; border:1px solid var(--line); border-radius:7px; color:var(--text);
+    padding:8px 9px; font:12px ui-sans-serif,system-ui; margin-top:6px; resize:vertical; }
+  label.fld { font-size:11px; color:var(--muted); display:block; margin-top:8px; }
+  .hint { font-size:10.5px; color:var(--muted); margin-top:6px; line-height:1.4; }
+  .hint a { color:var(--accent); }
+  #askBtn { background:var(--accent); color:#1a0b3d; width:100%; padding:9px; margin-top:8px; }
+  #answer { white-space:pre-wrap; margin-top:10px; font-size:12px; line-height:1.5;
+    border-top:1px solid var(--line); padding-top:10px; }
+  footer { padding:9px 14px; border-top:1px solid var(--line); color:var(--muted); font-size:10.5px; text-align:center; margin-top:12px; }
+  .toast { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); background:var(--accent2);
+    color:#04201b; font-weight:700; font-size:12px; padding:7px 14px; border-radius:999px; opacity:0;
+    transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="dot"></span>
+    <h1>Account Brief + Claude</h1>
+    <span class="tag">scrape · free</span>
+  </header>
+
+  <div class="pad">
+    <div class="row">
+      <button class="primary" id="scrape">Build brief from this page</button>
+      <button class="ghost" id="copy">Copy</button>
+    </div>
+  </div>
+
+  <pre id="brief" class="muted">No brief yet. Open a company website and click “Build brief from this page”.</pre>
+
+  <details id="ai">
+    <summary>Ask Claude about this account <span class="badge">optional · your key</span></summary>
+    <div class="ai-body">
+      <label class="fld" for="key">Anthropic API key (stored only on this device)</label>
+      <input type="password" id="key" placeholder="sk-ant-..." autocomplete="off" />
+      <label class="fld" for="q">Your question</label>
+      <textarea id="q" rows="2" placeholder="e.g. What are 3 likely pain points and a cold-email opener?"></textarea>
+      <button id="askBtn">Ask Claude</button>
+      <div class="hint">
+        This calls the <b>Anthropic API</b> (console.anthropic.com) and bills <i>your</i> key per use.
+        It is <b>not</b> your Claude.ai subscription. Leave this closed to keep the extension 100% free.
+      </div>
+      <div id="answer"></div>
+    </div>
+  </details>
+
+  <footer>Scraping runs locally. Only the “Ask Claude” button sends data — to Anthropic, with your key.</footer>
+  <div class="toast" id="toast">Copied</div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Account Brief + Claude",
+  "version": "1.0.0",
+  "description": "Scrapes the company website you're on into a clean account brief (firmographic signals, tech stack, contacts). Copy it free, or optionally ask Claude — with your own Anthropic API key.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://api.anthropic.com/"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Build an account brief from this page"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
